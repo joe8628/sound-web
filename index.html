@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sound Web</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="title">
+    <h1>Sound Web</h1>
+    <p>Click a node to explore · Drag to rearrange · Scroll to zoom</p>
+  </div>
+
+  <svg id="graph"></svg>
+
+  <aside id="panel">
+    <button id="panel-close" title="Close">✕</button>
+    <span id="panel-type"></span>
+    <h2 id="panel-name"></h2>
+    <p id="panel-description"></p>
+    <div id="panel-links"></div>
+  </aside>
+
+  <script src="vendor/d3.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

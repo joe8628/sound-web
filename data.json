@@ -1,0 +1,192 @@
+{
+  "nodes": [
+
+    { "id": "blues",     "label": "Blues",           "type": "genre", "description": "The foundational African-American music form built on call-and-response, the blues scale, and raw emotional expression. Root of rock, R&B, and much of modern popular music.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Blues" }] },
+    { "id": "gospel",    "label": "Gospel",           "type": "genre", "description": "Sacred Christian music in the African-American tradition, blending hymns, spirituals, and West African call-and-response. Foundational to soul, R&B, and early rock and roll.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Gospel_music" }] },
+    { "id": "country",   "label": "Country",          "type": "genre", "description": "American vernacular music from the rural South and Appalachia, drawing on folk traditions, gospel, and blues. Defined by storytelling, twang, and close vocal harmonies.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Country_music" }] },
+    { "id": "folk",      "label": "Folk",             "type": "genre", "description": "An acoustic tradition emphasizing storytelling and social commentary, revived in the 1950s–60s by Woody Guthrie, Pete Seeger, and Bob Dylan.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Folk_music" }] },
+    { "id": "rock",      "label": "Rock",             "type": "genre", "description": "Guitar-driven music that emerged in the 1950s from blues and country roots, expanding into the dominant popular form of the 20th century.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Rock_music" }] },
+    { "id": "funk",      "label": "Funk",             "type": "genre", "description": "Highly rhythmic music developed in the mid-1960s by James Brown and Parliament-Funkadelic, emphasising the downbeat, syncopated basslines, and groove above all else.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Funk" }] },
+    { "id": "rnb",       "label": "R&B / Soul",       "type": "genre", "description": "Rooted in African-American gospel and blues traditions, blending rhythm, melody, and emotional vocal performance into a core thread of popular music.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Contemporary_R%26B" }] },
+    { "id": "punk",      "label": "Punk",             "type": "genre", "description": "A deliberately stripped-down, aggressive reaction to 1970s rock excess. Fast tempos, short songs, DIY ethos. The Ramones, Sex Pistols, The Clash.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Punk_rock" }] },
+    { "id": "disco",     "label": "Disco",            "type": "genre", "description": "A dance music phenomenon of the 1970s built on four-on-the-floor beats, orchestral arrangements, and funk-derived bass. Spawned electronic dance music and house.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Disco" }] },
+    { "id": "new-wave",  "label": "New Wave",         "type": "genre", "description": "A broadly pop-oriented movement emerging from the punk scene in the late 1970s. Favoured synthesizers, stylized aesthetics, and radio-ready hooks. Talking Heads, Blondie, Devo.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/New_wave_music" }] },
+    { "id": "metal",     "label": "Metal",            "type": "genre", "description": "Heavy, distorted, powerful music rooted in blues rock and psychedelic rock, emerging in the late 1960s with Black Sabbath. Defined by virtuosic guitar and theatrical presentation.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Heavy_metal_music" }] },
+    { "id": "hiphop",    "label": "Hip-Hop",          "type": "genre", "description": "Rhythmic vocal delivery over beats, originating in the Bronx in the 1970s from funk and soul samples. Now a global dominant force.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Hip-hop_music" }] },
+    { "id": "alt-rock",  "label": "Alternative Rock", "type": "genre", "description": "An umbrella for rock that developed outside the mainstream in the 1980s–90s, drawing on punk's DIY spirit. Defined college radio before going mainstream.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Alternative_rock" }] },
+    { "id": "pop",       "label": "Pop",              "type": "genre", "description": "Broadly accessible, hook-driven music designed for wide commercial appeal across formats and audiences.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Pop_music" }] },
+    { "id": "electronic","label": "Electronic",       "type": "genre", "description": "Music produced using synthesizers, drum machines, and digital audio tools. Emerged from disco and new wave into house, techno, and beyond.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Electronic_music" }] },
+
+    { "id": "delta-blues",       "label": "Delta Blues",       "type": "subgenre", "description": "The raw, acoustic country blues from the Mississippi Delta. Robert Johnson, Son House. The oldest recorded blues style.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Delta_blues" }] },
+    { "id": "chicago-blues",     "label": "Chicago Blues",     "type": "subgenre", "description": "The amplified, urban South Side sound developed by Muddy Waters and Howlin' Wolf in the 1950s. Full band, loud, and electric.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Chicago_blues" }] },
+    { "id": "electric-blues",    "label": "Electric Blues",    "type": "subgenre", "description": "Blues played on electric guitar with amplification — the template for rock guitar tone. B.B. King, Buddy Guy, Albert King.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Electric_blues" }] },
+
+    { "id": "soul-gospel",         "label": "Soul Gospel",         "type": "subgenre", "description": "The bridge between gospel and secular soul, typified by Mahalia Jackson and the early Sam Cooke.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Gospel_music" }] },
+    { "id": "contemporary-gospel", "label": "Contemporary Gospel", "type": "subgenre", "description": "Modern gospel incorporating contemporary pop and R&B production. Kirk Franklin, CeCe Winans.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Contemporary_gospel_music" }] },
+
+    { "id": "rockabilly",     "label": "Rockabilly",     "type": "subgenre", "description": "The first fusion of country and rock and roll, pioneered at Sun Records by Elvis Presley, Carl Perkins, and Johnny Cash in the mid-1950s.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Rockabilly" }] },
+    { "id": "country-rock",   "label": "Country Rock",   "type": "subgenre", "description": "Fusion of country instrumentation with rock energy, popularised by The Byrds, Gram Parsons, and Eagles in the late 1960s.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Country_rock" }] },
+    { "id": "outlaw-country", "label": "Outlaw Country", "type": "subgenre", "description": "A 1970s rebellion against the polished Nashville sound, led by Willie Nelson, Waylon Jennings, and Merle Haggard.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Outlaw_country" }] },
+
+    { "id": "folk-rock",        "label": "Folk Rock",        "type": "subgenre", "description": "The electrification of folk music in the mid-1960s, pioneered by Bob Dylan and The Byrds. Combined literary folk tradition with rock energy.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Folk_rock" }] },
+    { "id": "singer-songwriter","label": "Singer-Songwriter","type": "subgenre", "description": "The intimate confessional style of the early 1970s — James Taylor, Joni Mitchell, Carole King — where personal narrative is the focus.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Singer-songwriter" }] },
+
+    { "id": "blues-rock",      "label": "Blues Rock",      "type": "subgenre", "description": "The fusion of electric blues with rock instrumentation that produced the template for classic rock. The Rolling Stones, Jimi Hendrix, Eric Clapton.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Blues_rock" }] },
+    { "id": "indie-rock",      "label": "Indie Rock",      "type": "subgenre", "description": "Guitar-based rock emphasising artistic independence, lo-fi aesthetics, and alternative distribution.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Indie_rock" }] },
+    { "id": "psychedelic-rock","label": "Psychedelic Rock","type": "subgenre", "description": "Rock evoking altered states through layered textures, studio experimentation, and extended compositions.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Psychedelic_rock" }] },
+
+    { "id": "p-funk",    "label": "P-Funk",    "type": "subgenre", "description": "George Clinton's Parliament-Funkadelic extended funk into elaborate multi-act conceptual performances with psychedelic and space-age theatrics.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/P-Funk" }] },
+    { "id": "funk-rock", "label": "Funk Rock",  "type": "subgenre", "description": "Fusion of funk's rhythm-first approach with rock instrumentation, popularised in the 1990s by the Red Hot Chili Peppers and Rage Against the Machine.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Funk_rock" }] },
+
+    { "id": "hardcore-punk","label": "Hardcore Punk","type": "subgenre", "description": "Faster, heavier, and more aggressive than punk, emerging in early 1980s America. Minor Threat, Black Flag, Dead Kennedys.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Hardcore_punk" }] },
+    { "id": "post-punk",    "label": "Post-Punk",   "type": "subgenre", "description": "The experimental, art-influenced strand of punk emerging in the late 1970s, focused on texture and atmosphere over speed. Joy Division, Gang of Four, Wire.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Post-punk" }] },
+    { "id": "ska-punk",     "label": "Ska Punk",    "type": "subgenre", "description": "A fusion of ska rhythms with punk energy, popularised in the 1990s by Rancid, No Doubt, and Operation Ivy.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Ska_punk" }] },
+
+    { "id": "hi-nrg",     "label": "Hi-NRG",      "type": "subgenre", "description": "A high-tempo offshoot of disco popular in clubs in the early 1980s. Faster, more electronic, and more energetic than classic disco.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Hi-NRG" }] },
+    { "id": "dance-pop",  "label": "Dance-Pop",   "type": "subgenre", "description": "Disco's most commercially successful legacy — high-energy pop designed for dancing. Madonna, Michael Jackson's pop-funk era, early 80s chart music.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Dance-pop" }] },
+    { "id": "post-disco", "label": "Post-Disco",  "type": "subgenre", "description": "The transitional style stripping disco back to its rhythmic essentials. Led directly to house, electro, and freestyle.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Post-disco" }] },
+
+    { "id": "synth-pop",    "label": "Synth-Pop",    "type": "subgenre", "description": "New Wave defined by synthesizer-driven melodies and electronic production. Depeche Mode, Pet Shop Boys, New Order.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Synth-pop" }] },
+    { "id": "gothic-rock",  "label": "Gothic Rock",  "type": "subgenre", "description": "A dark, atmospheric New Wave subgenre emerging from post-punk. The Cure, Bauhaus, Siouxsie and the Banshees.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Gothic_rock" }] },
+    { "id": "new-romantics","label": "New Romantics","type": "subgenre", "description": "A flamboyant, theatrical early 1980s British New Wave movement. Duran Duran, Culture Club, Spandau Ballet.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/New_Romanticism" }] },
+
+    { "id": "heavy-metal",     "label": "Heavy Metal",      "type": "subgenre", "description": "The foundational strain of metal — powerful, riff-driven, often dark-themed. Black Sabbath, Judas Priest, Iron Maiden.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Heavy_metal_music" }] },
+    { "id": "thrash-metal",    "label": "Thrash Metal",     "type": "subgenre", "description": "Faster, more aggressive metal combining riffs with punk speed. Metallica, Slayer, Anthrax, Megadeth.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Thrash_metal" }] },
+    { "id": "alternative-metal","label": "Alternative Metal","type": "subgenre", "description": "1990s fusion blending metal heaviness with alternative rock experimentation and angst. Alice in Chains, Soundgarden, Tool.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Alternative_metal" }] },
+
+    { "id": "grunge",  "label": "Grunge",  "type": "subgenre", "description": "The raw Seattle sound of the early 1990s, blending punk energy with metal riffs and emotionally raw songwriting. Nirvana, Pearl Jam, Soundgarden.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Grunge" }] },
+    { "id": "shoegaze","label": "Shoegaze","type": "subgenre", "description": "A British subgenre defined by heavily distorted layered guitars creating a wall of sound. My Bloody Valentine, Slowdive, Ride.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Shoegaze" }] },
+    { "id": "britpop", "label": "Britpop", "type": "subgenre", "description": "A 1990s British movement celebrating English identity as a counterpoint to American grunge. Oasis, Blur, Pulp, Suede.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Britpop" }] },
+
+    { "id": "west-coast-rap","label": "West Coast Rap",      "type": "subgenre", "description": "Hip-hop from California defined by G-funk, introspective lyricism, and cinematic production.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/West_Coast_hip_hop" }] },
+    { "id": "alt-hiphop",   "label": "Alternative Hip-Hop", "type": "subgenre", "description": "Hip-hop rejecting mainstream conventions in favour of experimental production and unconventional themes.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Alternative_hip_hop" }] },
+    { "id": "east-coast-rap","label": "East Coast Rap",      "type": "subgenre", "description": "New York hip-hop characterised by lyrical complexity, jazz samples, and street storytelling. Notorious B.I.G., Nas, Jay-Z.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/East_Coast_hip_hop" }] },
+
+    { "id": "alt-rnb",        "label": "Alternative R&B",  "type": "subgenre", "description": "Blends traditional R&B with electronic, indie, and experimental elements. Dark, introspective, and atmospheric.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Alternative_R%26B" }] },
+    { "id": "neo-soul",       "label": "Neo-Soul",         "type": "subgenre", "description": "A 1990s R&B revival drawing on classic soul and funk with contemporary production and jazz influences. D'Angelo, Erykah Badu, Lauryn Hill.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Neo_soul" }] },
+    { "id": "contemporary-rnb","label": "Contemporary R&B","type": "subgenre", "description": "The modern mainstream strain of R&B blending hip-hop beats, electronic production, and polished vocal performances.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Contemporary_R%26B" }] },
+
+    { "id": "alt-pop",  "label": "Alternative Pop","type": "subgenre", "description": "Pop songwriting with unconventional production, darker themes, and an indie sensibility.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Art_pop" }] },
+    { "id": "electropop","label": "Electropop",    "type": "subgenre", "description": "Pop using synthesizers and electronic production for hook-driven, danceable songs. Lady Gaga, Charli XCX, Carly Rae Jepsen.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Electropop" }] },
+    { "id": "indie-pop", "label": "Indie Pop",     "type": "subgenre", "description": "A lighter, melodic offshoot of indie rock favouring catchy songwriting. Belle and Sebastian, Camera Obscura.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Indie_pop" }] },
+
+    { "id": "indie-electronic","label": "Indie Electronic","type": "subgenre", "description": "Electronic music outside major labels, blending dance energy with rock and art-pop influences.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Indie_electronic" }] },
+    { "id": "house",           "label": "House",           "type": "subgenre", "description": "Born in Chicago in the early 1980s from disco's rhythmic template. Frankie Knuckles and Larry Heard stripped it back and gave it electronic treatment.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/House_music" }] },
+    { "id": "techno",          "label": "Techno",          "type": "subgenre", "description": "Originating in Detroit mid-1980s, applying industrial and electronic influences to repetitive dance rhythms. Machine-based and relentlessly forward-looking.", "links": [{ "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Techno" }] },
+
+    { "id": "arctic-monkeys",   "label": "Arctic Monkeys",   "type": "artist", "description": "Sheffield indie rock band known for sharp lyricism, evolving from post-punk revival to cinematic rock. Active since 2002.", "links": [{ "label": "Spotify", "url": "https://open.spotify.com/artist/7Ln80lUS6He07XvHI8qqHH" }, { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Arctic_Monkeys" }] },
+    { "id": "vampire-weekend",  "label": "Vampire Weekend",  "type": "artist", "description": "New York indie rock band blending Afropop, classical, and baroque-pop influences with literary wit.", "links": [{ "label": "Spotify", "url": "https://open.spotify.com/artist/5BvJzeQpmsdsFp4HGUYUEx" }, { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Vampire_Weekend" }] },
+    { "id": "tame-impala",      "label": "Tame Impala",      "type": "artist", "description": "Kevin Parker's Australian project, evolving from hazy psychedelic guitar rock to lush electronic-tinged soundscapes.", "links": [{ "label": "Spotify", "url": "https://open.spotify.com/artist/5INjqkS1o8h1imAzPqGZng" }, { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Tame_Impala" }] },
+    { "id": "kendrick-lamar",   "label": "Kendrick Lamar",   "type": "artist", "description": "Pulitzer Prize-winning rapper from Compton, CA. Known for complex concept albums and unflinching social commentary.", "links": [{ "label": "Spotify", "url": "https://open.spotify.com/artist/2YZyLoL8N0Wb9xBt1NhZWg" }, { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Kendrick_Lamar" }] },
+    { "id": "tyler-the-creator","label": "Tyler, the Creator","type": "artist","description": "Los Angeles rapper and producer known for maximalist production, genre-blending, and Grammy-winning solo albums.", "links": [{ "label": "Spotify", "url": "https://open.spotify.com/artist/4V8LLVI7PbaPR0K2TGSxFF" }, { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Tyler,_the_Creator" }] },
+    { "id": "frank-ocean",      "label": "Frank Ocean",      "type": "artist", "description": "R&B auteur whose albums channel ORANGE and Blonde redefined alternative soul with raw introspection.", "links": [{ "label": "Spotify", "url": "https://open.spotify.com/artist/2h93pZq0e7k5yf4dywlkpM" }, { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Frank_Ocean" }] },
+    { "id": "the-weeknd",       "label": "The Weeknd",       "type": "artist", "description": "Toronto singer-producer blending dark R&B, synth-pop, and stadium pop. One of the best-selling artists of the 2010s.", "links": [{ "label": "Spotify", "url": "https://open.spotify.com/artist/1Xyo4u8uXC1ZmMpatF05PJ" }, { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/The_Weeknd" }] },
+    { "id": "billie-eilish",    "label": "Billie Eilish",    "type": "artist", "description": "LA singer-songwriter who broke through as a teenager with whispered vocals and minimalist dark pop production.", "links": [{ "label": "Spotify", "url": "https://open.spotify.com/artist/6qqNVTkY8uBg9cP3Jd7DAH" }, { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Billie_Eilish" }] },
+    { "id": "lorde",            "label": "Lorde",            "type": "artist", "description": "New Zealand singer-songwriter known for spare electropop and insightful writing about youth and identity.", "links": [{ "label": "Spotify", "url": "https://open.spotify.com/artist/163tK9Wjr9P9DmM0AVK7lm" }, { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Lorde" }] },
+    { "id": "lcd-soundsystem",  "label": "LCD Soundsystem",  "type": "artist", "description": "James Murphy's New York dance-punk project merging krautrock, disco, and post-punk into anthemic indie electronic.", "links": [{ "label": "Spotify", "url": "https://open.spotify.com/artist/0ANtBdFQMXfGlGqezbIQd5" }, { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/LCD_Soundsystem" }] }
+  ],
+
+  "edges": [
+
+    { "source": "blues",    "target": "delta-blues" },
+    { "source": "blues",    "target": "chicago-blues" },
+    { "source": "blues",    "target": "electric-blues" },
+
+    { "source": "gospel",   "target": "soul-gospel" },
+    { "source": "gospel",   "target": "contemporary-gospel" },
+
+    { "source": "country",  "target": "rockabilly" },
+    { "source": "country",  "target": "country-rock" },
+    { "source": "country",  "target": "outlaw-country" },
+
+    { "source": "folk",     "target": "folk-rock" },
+    { "source": "folk",     "target": "singer-songwriter" },
+
+    { "source": "rock",     "target": "blues-rock" },
+    { "source": "rock",     "target": "indie-rock" },
+    { "source": "rock",     "target": "psychedelic-rock" },
+
+    { "source": "funk",     "target": "p-funk" },
+    { "source": "funk",     "target": "funk-rock" },
+
+    { "source": "punk",     "target": "hardcore-punk" },
+    { "source": "punk",     "target": "post-punk" },
+    { "source": "punk",     "target": "ska-punk" },
+
+    { "source": "disco",    "target": "hi-nrg" },
+    { "source": "disco",    "target": "dance-pop" },
+    { "source": "disco",    "target": "post-disco" },
+
+    { "source": "new-wave", "target": "synth-pop" },
+    { "source": "new-wave", "target": "gothic-rock" },
+    { "source": "new-wave", "target": "new-romantics" },
+
+    { "source": "metal",    "target": "heavy-metal" },
+    { "source": "metal",    "target": "thrash-metal" },
+    { "source": "metal",    "target": "alternative-metal" },
+
+    { "source": "hiphop",   "target": "west-coast-rap" },
+    { "source": "hiphop",   "target": "alt-hiphop" },
+    { "source": "hiphop",   "target": "east-coast-rap" },
+
+    { "source": "alt-rock", "target": "grunge" },
+    { "source": "alt-rock", "target": "shoegaze" },
+    { "source": "alt-rock", "target": "britpop" },
+
+    { "source": "rnb",      "target": "alt-rnb" },
+    { "source": "rnb",      "target": "neo-soul" },
+    { "source": "rnb",      "target": "contemporary-rnb" },
+
+    { "source": "pop",      "target": "alt-pop" },
+    { "source": "pop",      "target": "electropop" },
+    { "source": "pop",      "target": "indie-pop" },
+
+    { "source": "electronic","target": "indie-electronic" },
+    { "source": "electronic","target": "house" },
+    { "source": "electronic","target": "techno" },
+
+    { "source": "blues",    "target": "rock" },
+    { "source": "blues",    "target": "rnb" },
+    { "source": "gospel",   "target": "rnb" },
+    { "source": "gospel",   "target": "country" },
+    { "source": "country",  "target": "rock" },
+    { "source": "folk",     "target": "rock" },
+    { "source": "funk",     "target": "rnb" },
+    { "source": "funk",     "target": "hiphop" },
+    { "source": "punk",     "target": "rock" },
+    { "source": "punk",     "target": "alt-rock" },
+    { "source": "new-wave", "target": "electronic" },
+    { "source": "new-wave", "target": "pop" },
+    { "source": "disco",    "target": "funk" },
+    { "source": "disco",    "target": "electronic" },
+    { "source": "metal",    "target": "rock" },
+
+    { "source": "blues-rock",       "target": "blues" },
+    { "source": "grunge",           "target": "heavy-metal" },
+    { "source": "neo-soul",         "target": "funk" },
+    { "source": "synth-pop",        "target": "electronic" },
+    { "source": "post-punk",        "target": "new-wave" },
+
+    { "source": "rnb",              "target": "hiphop" },
+    { "source": "rnb",              "target": "pop" },
+    { "source": "psychedelic-rock", "target": "indie-electronic" },
+    { "source": "west-coast-rap",   "target": "alt-hiphop" },
+    { "source": "alt-hiphop",       "target": "alt-rnb" },
+    { "source": "alt-rnb",          "target": "alt-pop" },
+    { "source": "electronic",       "target": "alt-pop" },
+    { "source": "indie-electronic", "target": "tame-impala" },
+    { "source": "alt-pop",          "target": "the-weeknd" },
+    { "source": "alt-rnb",          "target": "tyler-the-creator" },
+
+    { "source": "indie-rock",    "target": "arctic-monkeys" },
+    { "source": "indie-rock",    "target": "vampire-weekend" },
+    { "source": "psychedelic-rock","target": "tame-impala" },
+    { "source": "west-coast-rap","target": "kendrick-lamar" },
+    { "source": "alt-hiphop",   "target": "tyler-the-creator" },
+    { "source": "alt-rnb",      "target": "frank-ocean" },
+    { "source": "alt-rnb",      "target": "the-weeknd" },
+    { "source": "alt-pop",      "target": "billie-eilish" },
+    { "source": "alt-pop",      "target": "lorde" },
+    { "source": "indie-electronic","target": "lcd-soundsystem" }
+  ]
+}

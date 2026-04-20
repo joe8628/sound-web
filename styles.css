@@ -1,0 +1,174 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #1c1917;
+  color: #fef3c7;
+  font-family: Georgia, 'Times New Roman', serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ── Graph canvas ── */
+#graph {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+#graph:active { cursor: grabbing; }
+
+/* ── Edges ── */
+.link {
+  stroke: #a16207;
+  stroke-opacity: 0.45;
+  stroke-width: 1.5px;
+}
+
+/* ── Nodes ── */
+.node { cursor: pointer; }
+
+.node circle {
+  stroke-width: 2px;
+  transition: filter 0.15s ease;
+}
+
+.node.genre circle {
+  fill: #d97706;
+  stroke: #fbbf24;
+}
+.node.subgenre circle {
+  fill: #b45309;
+  stroke: #d97706;
+}
+.node.artist circle {
+  fill: #292524;
+  stroke: #d97706;
+}
+
+.node text {
+  fill: #fef3c7;
+  font-size: 11px;
+  pointer-events: none;
+  text-anchor: middle;
+  dominant-baseline: central;
+  user-select: none;
+}
+.node.genre text { font-size: 13px; font-weight: bold; }
+.node.subgenre text { font-size: 10px; }
+.node.artist text { font-size: 9px; fill: #fde68a; }
+
+/* ── Hover / selection states ── */
+.node.dimmed circle { opacity: 0.15; }
+.node.dimmed text   { opacity: 0.1; }
+.link.dimmed        { stroke-opacity: 0.06; }
+
+.node.highlighted circle { filter: drop-shadow(0 0 6px #fbbf24); }
+
+.node.selected circle {
+  stroke: #fef3c7;
+  stroke-width: 3px;
+  filter: drop-shadow(0 0 10px #fbbf24);
+}
+
+/* ── Side panel ── */
+#panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 320px;
+  height: 100vh;
+  background: #292524;
+  border-left: 1px solid #57534e;
+  padding: 32px 24px;
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+  overflow-y: auto;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+#panel.open { transform: translateX(0); }
+
+#panel-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: #a8a29e;
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+#panel-close:hover { color: #fef3c7; background: #3c3330; }
+
+#panel-type {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-family: 'Courier New', monospace;
+  align-self: flex-start;
+}
+#panel-type.genre    { background: #92400e; color: #fde68a; }
+#panel-type.subgenre { background: #78350f; color: #fcd34d; }
+#panel-type.artist   { background: #1c1917; color: #d97706; border: 1px solid #57534e; }
+
+#panel-name {
+  font-size: 22px;
+  font-weight: bold;
+  color: #fef3c7;
+  line-height: 1.2;
+}
+
+#panel-description {
+  font-size: 14px;
+  color: #d6d3d1;
+  line-height: 1.6;
+}
+
+#panel-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #57534e;
+}
+#panel-links a {
+  color: #fbbf24;
+  text-decoration: none;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#panel-links a::before { content: '→'; color: #a16207; }
+#panel-links a:hover { color: #fef3c7; }
+
+/* ── Title overlay ── */
+#title {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  pointer-events: none;
+  z-index: 5;
+}
+#title h1 {
+  font-size: 18px;
+  color: #d97706;
+  letter-spacing: 0.05em;
+  font-weight: normal;
+}
+#title p {
+  font-size: 11px;
+  color: #78716c;
+  margin-top: 4px;
+  font-family: 'Courier New', monospace;
+}
