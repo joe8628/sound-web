@@ -118,9 +118,18 @@ fetch('data.json')
         const group = byDecade.get(dec);
         group.forEach(n => {
           const nbs = neighborMap.get(n.id);
-          n._ty = nbs.length > 0
-            ? nbs.reduce((s, nb) => s + nb.y, 0) / nbs.length
-            : n.y;
+          if (nbs.length === 0) {
+            n._ty = n.y;
+            return;
+          }
+          if (n.type === 'subgenre') {
+            const sameDecadeGenres = nbs.filter(nb => nb.type === 'genre' && nb.decade === n.decade);
+            if (sameDecadeGenres.length > 0) {
+              n._ty = sameDecadeGenres.reduce((s, nb) => s + nb.y, 0) / sameDecadeGenres.length;
+              return;
+            }
+          }
+          n._ty = nbs.reduce((s, nb) => s + nb.y, 0) / nbs.length;
         });
         packColumn(group);
       });
