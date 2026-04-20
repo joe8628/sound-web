@@ -20,9 +20,16 @@ body {
 
 /* ── Edges ── */
 .link {
+  fill: none;
   stroke: #a16207;
   stroke-opacity: 0.45;
   stroke-width: 1.5px;
+}
+.link.cross-link {
+  stroke: #78716c;
+  stroke-opacity: 0.3;
+  stroke-width: 1px;
+  stroke-dasharray: 4, 3;
 }
 
 /* ── Nodes ── */
@@ -54,9 +61,15 @@ body {
   dominant-baseline: central;
   user-select: none;
 }
-.node.genre text { font-size: 13px; font-weight: bold; }
-.node.subgenre text { font-size: 10px; }
-.node.artist text { font-size: 9px; fill: #fde68a; }
+.node.genre text { font-size: 12px; font-weight: bold; }
+
+/* Labels rendered below circles for subgenres and artists */
+.node-label-below {
+  dominant-baseline: hanging;
+  font-size: 9px;
+  fill: #a8a29e;
+}
+.node.artist .node-label-below { fill: #78716c; font-size: 8px; }
 
 /* ── Hover / selection states ── */
 .node.dimmed circle { opacity: 0.15; }
@@ -152,6 +165,17 @@ body {
 #panel-links a::before { content: '→'; color: #a16207; }
 #panel-links a:hover { color: #fef3c7; }
 
+/* ── Decade labels ── */
+.decade-label {
+  fill: #d97706;
+  font-size: 15px;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+  pointer-events: none;
+  user-select: none;
+}
+
 /* ── Title overlay ── */
 #title {
   position: fixed;
@@ -171,4 +195,37 @@ body {
   color: #78716c;
   margin-top: 4px;
   font-family: 'Courier New', monospace;
+}
+
+/* ── Legend ── */
+#legend {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.legend-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.legend-section + .legend-section {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid #3c3330;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.legend-item svg {
+  flex-shrink: 0;
+  overflow: visible;
+}
+.legend-item span {
+  font-size: 10px;
+  color: #a8a29e;
+  font-family: 'Courier New', monospace;
+  white-space: nowrap;
 }
