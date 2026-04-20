@@ -108,11 +108,11 @@ fetch('data.json')
       });
     });
 
-    // 35 bidirectional barycentric passes
+    // 15 bidirectional barycentric passes
     // Each pass: for every node, target Y = average Y of ALL its neighbours.
     // This pulls connected nodes toward each other and makes cross-column
     // links as horizontal as possible.
-    for (let pass = 0; pass < 35; pass++) {
+    for (let pass = 0; pass < 15; pass++) {
       const sweep = pass % 2 === 0 ? DECADES : [...DECADES].reverse();
       sweep.forEach(dec => {
         const group = byDecade.get(dec);
