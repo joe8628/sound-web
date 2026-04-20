@@ -156,18 +156,48 @@ fetch('data.json')
     });
 
     // ── Edges (drawn once, static) ─────────────────────────────
-    function edgePath(sx, sy, tx, ty) {
-      const dx = tx - sx;
-      if (Math.abs(dx) < 10) {
-        const b = Math.abs(ty - sy) * 0.5;
-        return `M${sx},${sy}C${sx+b},${sy},${tx+b},${ty},${tx},${ty}`;
-      }
-      return `M${sx},${sy}C${sx+dx*0.45},${sy},${tx-dx*0.45},${ty},${tx},${ty}`;
+    // Group edges by (source decade, target decade) to identify bundling opportunities
+    function groupEdgesByColumn(edges) {
+      const groups = new Map();
+      edges.forEach(e => {
+        const src = nodeMap.get(e.source), tgt = nodeMap.get(e.target);
+        if (!src || !tgt) return;
+        const key = `${src.decade}-${tgt.decade}`;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(e);
+      });
+      return groups;
     }
+
+    function edgePath(sx, sy, tx, ty, index, total) {
+      const dx = tx - sx;
+      const midY = (sy + ty) / 2;
+      // For bundled cross-column edges, add vertical offset based on position in bundle
+      let offsetY = 0;
+      if (Math.abs(dx) >= 10 && total > 1) {
+        const spread = Math.min(30, total * 4);
+        offsetY = (index - (total - 1) / 2) * (spread / Math.max(1, total - 1));
+      }
+      const finalSy = sy + offsetY;
+      const finalTy = ty + offsetY;
+      if (Math.abs(dx) < 10) {
+        const b = Math.abs(finalTy - finalSy) * 0.5;
+        return `M${sx},${finalSy}C${sx+b},${finalSy},${tx+b},${finalTy},${tx},${finalTy}`;
+      }
+      return `M${sx},${finalSy}C${sx+dx*0.45},${finalSy},${tx-dx*0.45},${finalTy},${tx},${finalTy}`;
+    }
+
+    const groupedEdges = groupEdgesByColumn(edges);
+    const flatEdgesWithIndex = [];
+    groupedEdges.forEach((edgesInGroup) => {
+      edgesInGroup.forEach((e, i) => {
+        flatEdgesWithIndex.push({ ...e, _index: i, _total: edgesInGroup.length });
+      });
+    });
 
     const linkSel = container.append('g')
       .selectAll('path')
-      .data(edges)
+      .data(flatEdgesWithIndex)
       .join('path')
       .attr('fill', 'none')
       .attr('class', e => {
@@ -180,7 +210,7 @@ fetch('data.json')
       })
       .attr('d', e => {
         const src = nodeMap.get(e.source), tgt = nodeMap.get(e.target);
-        return src && tgt ? edgePath(src.x, src.y, tgt.x, tgt.y) : '';
+        return src && tgt ? edgePath(src.x, src.y, tgt.x, tgt.y, e._index, e._total) : '';
       });
 
     // ── Nodes (drawn once, static) ─────────────────────────────
