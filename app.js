@@ -29,7 +29,9 @@ const DECADE_OF = {
   'alt-rnb': 2010, 'alt-pop': 2010,
   'arctic-monkeys': 2000, 'vampire-weekend': 2000, 'tame-impala': 2000, 'lcd-soundsystem': 2000,
   'kendrick-lamar': 2010, 'tyler-the-creator': 2010, 'frank-ocean': 2010,
-  'the-weeknd': 2010, 'billie-eilish': 2010, 'lorde': 2010
+  'the-weeknd': 2010, 'billie-eilish': 2010, 'lorde': 2010,
+  'jazz': 1950, 'bebop': 1950, 'motown-soul': 1960,
+  'jazz-fusion': 1970, 'acid-jazz': 1990, 'trap': 2010
 };
 
 const nodeRadius = d => d.type === 'genre' ? 28 : d.type === 'subgenre' ? 14 : 9;
@@ -62,7 +64,17 @@ fetch('data.json')
     // Assign X positions (fixed for entire layout)
     nodes.forEach(n => { n.x = colCenterX(n); });
 
-    // Build full neighbor map (all edges, both directions)
+    // Build direct parent map: subgenre -> genre edge only
+    const parentMap = new Map();
+    edges.forEach(e => {
+      const src = nodeMap.get(e.source), tgt = nodeMap.get(e.target);
+      if (src && tgt && tgt.type === 'subgenre' && src.type === 'genre') {
+        // Only record direct genre→subgenre relationships
+        parentMap.set(tgt.id, src);
+      }
+    });
+
+    // Build neighbor map for layout (all edges for Y positioning)
     const neighborMap = new Map(nodes.map(n => [n.id, []]));
     edges.forEach(e => {
       const src = nodeMap.get(e.source), tgt = nodeMap.get(e.target);
@@ -82,7 +94,7 @@ fetch('data.json')
       // Forward pass: enforce minimum spacing downward
       group[0].y = Math.max(availTop + effR(group[0]), group[0]._ty);
       for (let i = 1; i < group.length; i++) {
-        const minY = group[i - 1].y + effR(group[i - 1]) + effR(group[i]) + 12;
+        const minY = group[i - 1].y + effR(group[i - 1]) + effR(group[i]) + 100;
         group[i].y = Math.max(group[i]._ty, minY);
       }
 
@@ -108,7 +120,7 @@ fetch('data.json')
       });
     });
 
-    // 15 bidirectional barycentric passes
+// 15 bidirectional barycentric passes
     // Each pass: for every node, target Y = average Y of ALL its neighbours.
     // This pulls connected nodes toward each other and makes cross-column
     // links as horizontal as possible.
@@ -116,6 +128,7 @@ fetch('data.json')
       const sweep = pass % 2 === 0 ? DECADES : [...DECADES].reverse();
       sweep.forEach(dec => {
         const group = byDecade.get(dec);
+        const floatingSubgenres = [];
         group.forEach(n => {
           const nbs = neighborMap.get(n.id);
           if (nbs.length === 0) {
@@ -123,15 +136,40 @@ fetch('data.json')
             return;
           }
           if (n.type === 'subgenre') {
-            const sameDecadeGenres = nbs.filter(nb => nb.type === 'genre' && nb.decade === n.decade);
-            if (sameDecadeGenres.length > 0) {
-              n._ty = sameDecadeGenres.reduce((s, nb) => s + nb.y, 0) / sameDecadeGenres.length;
-              return;
+            // Get the direct parent genre from the edge definition (genre → subgenre)
+            const parent = parentMap.get(n.id);
+            if (parent) {
+              const parentId = parent.id;
+
+              // Only orbit if parent is in the SAME decade as subgenre
+              if (parent.decade === n.decade) {
+                // Count siblings with same parent
+                const siblings = floatingSubgenres.filter(s => {
+                  const p = parentMap.get(s.id);
+                  return p && p.id === parentId;
+                });
+                const siblingIdx = siblings.length;
+
+                // Distribute in a circle around the parent genre (use parent's Y for offset reference)
+                const goldenAngle = Math.PI * (3 - Math.sqrt(5)); // ~2.399 radians
+                const orbitRadius = 55; // distance from parent center
+
+                const angle = siblingIdx * goldenAngle;
+                const yOffset = Math.sin(angle) * orbitRadius;
+
+                // Stay in own decade column - use parent Y for vertical distribution
+                n._ty = parent.y + yOffset;
+                floatingSubgenres.push(n);
+                return;
+              }
+              // Parent is in different decade - don't orbit, pack normally in own column
             }
           }
           n._ty = nbs.reduce((s, nb) => s + nb.y, 0) / nbs.length;
         });
-        packColumn(group);
+        const toPack = group.filter(n => !floatingSubgenres.some(f => f.id === n.id));
+        packColumn(toPack);
+        floatingSubgenres.forEach(n => { n.y = n._ty; });
       });
     }
 
@@ -165,48 +203,43 @@ fetch('data.json')
     });
 
     // ── Edges (drawn once, static) ─────────────────────────────
-    // Group edges by (source decade, target decade) to identify bundling opportunities
-    function groupEdgesByColumn(edges) {
-      const groups = new Map();
-      edges.forEach(e => {
-        const src = nodeMap.get(e.source), tgt = nodeMap.get(e.target);
-        if (!src || !tgt) return;
-        const key = `${src.decade}-${tgt.decade}`;
-        if (!groups.has(key)) groups.set(key, []);
-        groups.get(key).push(e);
-      });
-      return groups;
-    }
-
-    function edgePath(sx, sy, tx, ty, index, total) {
+    function edgePath(sx, sy, tx, ty) {
       const dx = tx - sx;
-      const midY = (sy + ty) / 2;
-      // For bundled cross-column edges, add vertical offset based on position in bundle
-      let offsetY = 0;
-      if (Math.abs(dx) >= 10 && total > 1) {
-        const spread = Math.min(30, total * 4);
-        offsetY = (index - (total - 1) / 2) * (spread / Math.max(1, total - 1));
-      }
-      const finalSy = sy + offsetY;
-      const finalTy = ty + offsetY;
       if (Math.abs(dx) < 10) {
-        const b = Math.abs(finalTy - finalSy) * 0.5;
-        return `M${sx},${finalSy}C${sx+b},${finalSy},${tx+b},${finalTy},${tx},${finalTy}`;
+        const b = Math.abs(ty - sy) * 0.5;
+        return `M${sx},${sy}C${sx+b},${sy},${tx+b},${ty},${tx},${ty}`;
       }
-      return `M${sx},${finalSy}C${sx+dx*0.45},${finalSy},${tx-dx*0.45},${finalTy},${tx},${finalTy}`;
+      return `M${sx},${sy}C${sx+dx*0.45},${sy},${tx-dx*0.45},${ty},${tx},${ty}`;
     }
 
-    const groupedEdges = groupEdgesByColumn(edges);
-    const flatEdgesWithIndex = [];
-    groupedEdges.forEach((edgesInGroup) => {
-      edgesInGroup.forEach((e, i) => {
-        flatEdgesWithIndex.push({ ...e, _index: i, _total: edgesInGroup.length });
-      });
+    // ── Force simulation for orbiting subgenres (same decade as parent) ─
+    // Only apply to subgenres that orbit their parent (same decade)
+    const orbitingSubgenres = nodes.filter(n => {
+      if (n.type !== 'subgenre') return false;
+      const parent = parentMap.get(n.id);
+      return parent && parent.decade === n.decade;
     });
+
+    if (orbitingSubgenres.length > 0) {
+      const simulation = d3.forceSimulation(orbitingSubgenres)
+        .force('x', d3.forceX(d => {
+          const parent = parentMap.get(d.id);
+          return parent ? parent.x : d.x;
+        }).strength(0.8))
+        .force('y', d3.forceY(d => {
+          const parent = parentMap.get(d.id);
+          return parent ? parent.y : d.y;
+        }).strength(0.5))
+        .force('charge', d3.forceManyBody().strength(-50))
+        .force('collide', d3.forceCollide().radius(20))
+        .stop();
+
+      for (let i = 0; i < 50; i++) simulation.tick();
+    }
 
     const linkSel = container.append('g')
       .selectAll('path')
-      .data(flatEdgesWithIndex)
+      .data(edges)
       .join('path')
       .attr('fill', 'none')
       .attr('class', e => {
@@ -219,7 +252,7 @@ fetch('data.json')
       })
       .attr('d', e => {
         const src = nodeMap.get(e.source), tgt = nodeMap.get(e.target);
-        return src && tgt ? edgePath(src.x, src.y, tgt.x, tgt.y, e._index, e._total) : '';
+        return src && tgt ? edgePath(src.x, src.y, tgt.x, tgt.y) : '';
       });
 
     // ── Nodes (drawn once, static) ─────────────────────────────
